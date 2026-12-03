@@ -19,8 +19,7 @@ MAX_BYTES=$((300 * 1024))
 problems=0
 
 echo "Checking images in $SLUG_DIR/images"
-for img in "$SLUG_DIR"/images/default.png "$SLUG_DIR"/images/broadband.png \
-           "$SLUG_DIR"/images/sim-only.png "$SLUG_DIR"/images/devices.png; do
+for img in "$SLUG_DIR"/images/*.png; do
   if [ ! -f "$img" ]; then
     echo "  MISSING  $img"
     problems=1
@@ -54,8 +53,8 @@ fi
 
 # Bump ?v= on every image address in the pages (og:image, twitter:image
 # and the image shown on the page itself).
-for page in "$SLUG_DIR"/default.html "$SLUG_DIR"/broadband.html \
-            "$SLUG_DIR"/sim-only.html "$SLUG_DIR"/devices.html; do
+for page in "$SLUG_DIR"/*.html; do
+  [ "$(basename "$page")" = "index.html" ] && continue
   perl -pi -e 's/(\.png\?v=)(\d+)/$1.($2+1)/ge' "$page"
 done
 
