@@ -19,7 +19,8 @@ MAX_BYTES=$((300 * 1024))
 problems=0
 
 echo "Checking images in $SLUG_DIR/images"
-for img in "$SLUG_DIR"/images/*.png; do
+shopt -s nullglob
+for img in "$SLUG_DIR"/images/*.png "$SLUG_DIR"/images/*.jpg; do
   if [ ! -f "$img" ]; then
     echo "  MISSING  $img"
     problems=1
@@ -55,7 +56,7 @@ fi
 # and the image shown on the page itself).
 for page in "$SLUG_DIR"/*.html; do
   [ "$(basename "$page")" = "index.html" ] && continue
-  perl -pi -e 's/(\.png\?v=)(\d+)/$1.($2+1)/ge' "$page"
+  perl -pi -e 's/(\.(?:png|jpg)\?v=)(\d+)/$1.($2+1)/ge' "$page"
 done
 
 new_version=$(grep -o 'og:image" content="[^"]*?v=[0-9]*' "$SLUG_DIR/default.html" | grep -o '[0-9]*$')
